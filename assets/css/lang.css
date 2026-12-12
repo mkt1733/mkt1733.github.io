@@ -1,0 +1,22 @@
+/* 语言切换。
+   模板里每段界面文字都同时写了中文(.lang-zh)和英文(.lang-en)两份，
+   <html> 上的 data-lang 属性(由 _includes/lang-head.html 中的脚本设置)决定隐藏哪一份。
+   没有 data-lang 时(浏览器禁用了脚本)只显示中文。 */
+html:not([data-lang="en"]) .lang-en,
+html[data-lang="en"] .lang-zh {
+    display: none !important;
+}
+
+/* 顶栏的语言切换按钮。顶栏其他按钮是图标，文字被 text-indent 移出了可见范围；这个按钮直接显示文字。 */
+#header .main ul li.lang > a {
+    font-family: Helvetica, sans-serif;
+    font-size: 0.7em;
+    letter-spacing: 0.1em;
+    text-align: center;
+    text-indent: 0;
+    width: 5.7em; /* 字号是 0.7em，5.7em 约等于其他按钮的 4em */
+}
+
+#header .main ul li.lang > a:hover {
+    color: #2ebaae;
+}

@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no"/>
+    <link rel="stylesheet" href="/assets/css/main.css"/>
+    <link rel="icon" href="/images/favicon.ico" type="image/x-icon"/>
+    <link rel="stylesheet" href="/assets/css/syntax.css"/>
+    
+
+
+<title>404 | Makoto's Blog</title>
+<link rel="stylesheet" href="/assets/css/lang.css"/>
+<!-- 语言切换：放在 head 里同步执行，在页面内容绘制之前就确定语言，避免先显示一种语言再跳到另一种 -->
+<script>
+    (function () {
+        var STORAGE_KEY = "site-lang";
+        var root = document.documentElement;
+        var docTitle = {zh: "404 | Makoto's Blog", en: "404 | Makoto's Blog"};
+        var htmlLang = {zh: "zh-Hans", en: "en"};
+        var current = "zh";
+
+        // 读取访客上次的选择；localStorage 不可用时（如隐私模式）用默认语言
+        try {
+            var saved = window.localStorage.getItem(STORAGE_KEY);
+            if (saved === "zh" || saved === "en") {
+                current = saved;
+            }
+        } catch (e) {
+        }
+
+        // 替换写在属性里的文字（placeholder、title 等）和 option 的文字，这些位置不能用 span
+        function applyAttributes() {
+            var nodes = document.querySelectorAll("[data-i18n]");
+            for (var i = 0; i < nodes.length; i++) {
+                var value = nodes[i].getAttribute("data-" + current);
+                if (value === null) {
+                    continue;
+                }
+                var target = nodes[i].getAttribute("data-i18n");
+                if (target === "text") {
+                    nodes[i].textContent = value;
+                } else {
+                    nodes[i].setAttribute(target, value);
+                }
+            }
+        }
+
+        function apply() {
+            root.setAttribute("data-lang", current); // lang.css 依据这个属性隐藏另一种语言
+            root.setAttribute("lang", htmlLang[current]);
+            document.title = docTitle[current];
+            applyAttributes();
+        }
+
+        apply();
+        // 此时 body 还没有解析，属性里的文字要等 DOM 就绪后再替换一次
+        document.addEventListener("DOMContentLoaded", applyAttributes);
+
+        document.addEventListener("click", function (event) {
+            var button = event.target.closest ? event.target.closest("[data-lang-toggle]") : null;
+            if (!button) {
+                return;
+            }
+            event.preventDefault();
+            current = current === "en" ? "zh" : "en";
+            try {
+                window.localStorage.setItem(STORAGE_KEY, current);
+            } catch (e) {
+            }
+            apply();
+            // 通知页面上需要自行处理语言的部分(如评论区)。当前语言可从 <html> 的 data-lang 属性读取
+            document.dispatchEvent(new CustomEvent("site-lang-change", {detail: {lang: current}}));
+        });
+    })();
+</script>
+
+
+    
+    <!-- MathJax -->
+    <script type="text/x-mathjax-config">
+        MathJax.Hub.Config({
+            tex2jax: {
+            skipTags: ['script', 'noscript', 'style', 'textarea', 'pre'],
+            inlineMath: [['$','$']]
+            }
+        });
+    </script>
+    <script src="https://cdn.mathjax.org/mathjax/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML" type="text/javascript">
+    </script>
+    
+
+    
+    <!-- Mermaid -->
+    <script src="/assets/js/mermaid.min.js"></script>
+    
+</head>
+<body class="single">
+<!-- Wrapper -->
+<div id="wrapper">
+    <!-- Header -->
+    <header id="header">
+    <h1>
+        <a href="/">Makoto's Blog</a>
+    </h1>
+    <nav class="links">
+        <ul>
+            
+            
+            <li><a href="/archive"><span class="lang-zh">全部文章</span><span class="lang-en">All Posts</span></a></li>
+            
+            
+            <li><a href="/about"><span class="lang-zh">关于</span><span class="lang-en">About</span></a></li>
+            
+            
+        </ul>
+    </nav>
+    <nav class="main">
+        <ul>
+            <!-- 个人主页选项 -->
+            <li class="profile">
+                <a class="image" href="/about">
+                    <img src="/images/avatar.jpg" width="50%"
+                         style="margin-left: 25%;margin-top: 15%;border-radius: 50%;" alt="about">
+                </a>
+            </li>
+            <!-- 搜索选项 -->
+            <li class="search">
+                <a class="fa-search" href="#search"><span class="lang-zh">搜索</span><span class="lang-en">Search</span></a>
+                <form id="search">
+                    <input type="text" name="query" id="header-search-input" onfocus="onHeaderSearchChange()"
+                           placeholder="搜索" data-i18n="placeholder" data-zh="搜索" data-en="Search"/>
+                </form>
+            </li>
+            
+            <li class="lang"><!-- 语言切换：按钮上显示的是另一种语言的名称 -->
+                <a href="#" role="button" data-lang-toggle title="Switch to English" data-i18n="title" data-zh="Switch to English" data-en="切换到中文"><span class="lang-zh">EN</span><span class="lang-en">中文</span></a>
+            </li>
+            <li class="menu"><!-- 菜单选项 -->
+                <a class="fa-bars" href="#menu"><span class="lang-zh">菜单</span><span class="lang-en">Menu</span></a>
+            </li>
+        </ul>
+    </nav>
+</header>
+    <!-- Menu -->
+    <section id="menu">
+    
+    <!-- 搜索栏 -->
+    <section>
+        <form class="search" method="get" action="#search">
+            <input type="text" name="query" id="menu-search-input" onfocus="onMenuSearchChange()"
+                   placeholder="搜索" data-i18n="placeholder" data-zh="搜索" data-en="Search"/>
+        </form>
+    </section>
+    <section id="menu-search-results-section" style="display: none;"><!-- 搜索结果 -->
+        <h3><span class="lang-zh">搜索结果</span><span class="lang-en">Search Results</span></h3>
+        <blockquote>
+            <p><span class="lang-zh">显示上限：</span><span class="lang-en">Max results: </span>10</p>
+            <p>Powered by:<a href="https://github.com/christian-fei/Simple-Jekyll-Search">Simple-Jekyll-Search</a></p>
+        </blockquote>
+        <ul id="menu-search-results-ul" class="links"></ul>
+    </section>
+    
+    
+    <section class="category">
+        <h3><span class="lang-zh">目录</span><span class="lang-en">Catalogue</span></h3>
+        <ul><li>Oops</li><li><span class="lang-zh">网址导航</span><span class="lang-en">Site links</span></li></ul>
+    </section>
+    
+    <!-- Links -->
+    <section>
+        <ul class="links">
+            <li><a href="/"><h3><span class="lang-zh">首页</span><span class="lang-en">Home</span></h3></a></li>
+            <li><a href="/archive"><h3><span class="lang-zh">全部文章</span><span class="lang-en">All Posts</span></h3></a></li>
+            <li><a href="/about"><h3><span class="lang-zh">关于</span><span class="lang-en">About</span></h3></a></li>
+        </ul>
+    </section>
+</section>
+    <!-- Main -->
+    <div id="main">
+         <article class="post" id="header-search-results-article" style="display: none;">
+    <header>
+        <div class="title">
+            <h2><span class="lang-zh">搜索结果</span><span class="lang-en">Search Results</span></h2> <!-- 标题/title -->
+            <p>
+                Powered by:
+                <a href="https://github.com/christian-fei/Simple-Jekyll-Search">Simple-Jekyll-Search</a>
+                    <br>
+                Author:
+                <a href="https://github.com/christian-fei">Christian</a>
+            </p>
+        </div>
+        <div class="meta">
+            <p class="published"><span class="lang-zh">显示上限：</span><span class="lang-en">Max results: </span>10</p>
+        </div>
+    </header>
+    <div class="content"> <!-- 内容预览 -->
+        <ul id="header-search-results-ul" class="links"></ul>
+    </div>
+</article> 
+        <!-- Post -->
+        
+<article class="post">
+    <header>
+        <div class="title">
+            <h2>404</h2>
+            <p><span class="lang-zh">你是迷路了吗？</span><span class="lang-en">Are you lost?</span></p>
+        </div>
+        <div class="meta">
+            <time class="published" datetime="2023-07-01 12:00:00 +0800">2023-07-01 12:00</time>
+            
+            <a href="/about" class="author">
+                <span class="name">Makoto</span>
+                <img src="/images/avatar.jpg" alt="头像"/>
+            </a>
+            
+        </div>
+    </header>
+    <span class="image featured">
+        <!-- 以下行被注释掉了，注释后正文中不再展示封面图 -->
+        <!-- <img src="/images/404.jpg"
+             alt="404"/> -->
+    </span>
+    <h2>Oops</h2>
+<blockquote>
+    <span class="lang-zh">这是一个404页面</span>
+    <span class="lang-en">This is a 404 page</span>
+</blockquote>
+<ul class="lang-zh">
+    <li>目前......你确实访问到了一个找不到的页面</li>
+    <li>emmmmm，但看起来又解决不了了</li>
+    <li>所以，不如看看别的？<code>(இ௰இ)</code></li>
+</ul>
+<ul class="lang-en">
+    <li>The page you asked for does not exist.</li>
+    <li>There is not much to be done about that here.</li>
+    <li>So how about looking at something else? <code>(இ௰இ)</code></li>
+</ul>
+<h2><span class="lang-zh">网址导航</span><span class="lang-en">Site links</span></h2>
+<ul>
+    <li><a href="/"><span class="lang-zh">首页</span><span class="lang-en">Home</span></a></li>
+    <li><a href="/archive"><span class="lang-zh">全部文章</span><span class="lang-en">All Posts</span></a></li>
+    <li><a href="/about"><span class="lang-zh">关于</span><span class="lang-en">About</span></a></li>
+</ul>
+
+    <footer>
+        <ul class="stats">
+            <li>
+                <i class="icon solid fa-tag"
+                   title="标签" data-i18n="title" data-zh="标签" data-en="Tags">
+                </i>
+            </li>
+            <li>
+                
+            </li>
+            <li>
+                <i class="icon solid fa-bars"
+                   title="类别" data-i18n="title" data-zh="类别" data-en="Categories">
+                </i>
+            </li>
+            <li>
+                
+            </li>
+        </ul>
+    </footer>
+</article>
+
+    </div>
+    <!-- 评论区(giscus)，在 _config.yml 中配置；头信息写 comments: false 的页面不显示评论区 -->
+    
+
+
+    <!-- Footer -->
+    <section id="footer">
+    <ul class="icons">
+        
+        <li>
+            <a href="https://github.com/mkt1733" class="icon brands fa-github">
+                <span class="label">Gtihub</span>
+            </a>
+        </li>
+        
+        
+        
+        
+        
+        
+        
+        
+        <li>
+            <a title="单击可发送邮件，某些浏览器右键可复制E-Mail地址" data-i18n="title" data-zh="单击可发送邮件，某些浏览器右键可复制E-Mail地址" data-en="Click to send an e-mail. In some browsers, right-click to copy the address." href="mailto:yucheng.zhang009@gmail.com"  class="icon solid fa-envelope">
+                <span class="label">E-Mail</span>
+            </a>
+        </li>
+        
+    </ul>
+    <p class="copyright">&copy; Untitled.
+        Design: <a href="https://html5up.net">HTML5 UP</a>.
+        Images: <a href="https://unsplash.com">Unsplash</a>.
+        This template is modified by: <a href="https://github.com/Steven-Zhl">Steven-Zhl</a>. With much thanks.
+    </p>
+</section>
+</div>
+<!-- Scripts -->
+<script src="/assets/js/jquery.min.js"></script>
+<script src="/assets/js/browser.min.js"></script>
+<script src="/assets/js/breakpoints.min.js"></script>
+<script src="/assets/js/util.js"></script>
+<script src="/assets/js/main.js"></script>
+ <script src="/assets/js/simple-jekyll-search.min.js"></script>
+
+<script>
+    function onHeaderSearchChange() {
+        var searchInput = document.getElementById('header-search-input');
+        var resultsUl = document.getElementById('header-search-results-ul');
+        var resultsArticle = document.getElementById('header-search-results-article');
+        var sjs = SimpleJekyllSearch({
+            searchInput: searchInput,
+            resultsContainer: resultsUl,
+            json: '/search.json',
+            searchResultTemplate: '<li><a href="{url}" title="{title}">[<time datetime="{date}">{date}</time>] - {title}</a></li>', // 文章列表模板
+            noResultsText: "<li><span class=\"lang-zh\">没有搜索到文章</span><span class=\"lang-en\">No posts found</span></li>", // 无搜索数据提示语
+            limit: '10', // 返回最大文章数
+            fuzzy: false // 是否模糊匹配
+        });
+        sjs.search(searchInput.value);
+        resultsArticle.style.display = 'block';
+    }
+
+    function onMenuSearchChange() {
+        var searchInput = document.getElementById('menu-search-input');
+        var resultsUl = document.getElementById('menu-search-results-ul');
+        var resultsSection = document.getElementById('menu-search-results-section');
+        var sjs = SimpleJekyllSearch({
+            searchInput: searchInput,
+            resultsContainer: resultsUl,
+            json: '/search.json',
+            searchResultTemplate: '<li><a href="{url}" title="{title}">[<time datetime="{date}">{date}</time>] - {title}</a></li>', // 文章列表模板
+            noResultsText: "<li><span class=\"lang-zh\">没有搜索到文章</span><span class=\"lang-en\">No posts found</span></li>", // 无搜索数据提示语
+            limit: '10', // 返回最大文章数
+            fuzzy: false // 是否模糊匹配
+        });
+        sjs.search(searchInput.value);
+        resultsSection.style.display = 'block';
+    }
+</script>
+</body>
+</html>

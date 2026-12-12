@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no"/>
+    <link rel="stylesheet" href="/assets/css/main.css"/>
+    <link rel="icon" href="/images/favicon.ico" type="image/x-icon"/>
+    <link rel="stylesheet" href="/assets/css/syntax.css"/>
+    
+
+
+<title>全部文章 | Makoto's Blog</title>
+<link rel="stylesheet" href="/assets/css/lang.css"/>
+<!-- 语言切换：放在 head 里同步执行，在页面内容绘制之前就确定语言，避免先显示一种语言再跳到另一种 -->
+<script>
+    (function () {
+        var STORAGE_KEY = "site-lang";
+        var root = document.documentElement;
+        var docTitle = {zh: "全部文章 | Makoto's Blog", en: "All Posts | Makoto's Blog"};
+        var htmlLang = {zh: "zh-Hans", en: "en"};
+        var current = "zh";
+
+        // 读取访客上次的选择；localStorage 不可用时（如隐私模式）用默认语言
+        try {
+            var saved = window.localStorage.getItem(STORAGE_KEY);
+            if (saved === "zh" || saved === "en") {
+                current = saved;
+            }
+        } catch (e) {
+        }
+
+        // 替换写在属性里的文字（placeholder、title 等）和 option 的文字，这些位置不能用 span
+        function applyAttributes() {
+            var nodes = document.querySelectorAll("[data-i18n]");
+            for (var i = 0; i < nodes.length; i++) {
+                var value = nodes[i].getAttribute("data-" + current);
+                if (value === null) {
+                    continue;
+                }
+                var target = nodes[i].getAttribute("data-i18n");
+                if (target === "text") {
+                    nodes[i].textContent = value;
+                } else {
+                    nodes[i].setAttribute(target, value);
+                }
+            }
+        }
+
+        function apply() {
+            root.setAttribute("data-lang", current); // lang.css 依据这个属性隐藏另一种语言
+            root.setAttribute("lang", htmlLang[current]);
+            document.title = docTitle[current];
+            applyAttributes();
+        }
+
+        apply();
+        // 此时 body 还没有解析，属性里的文字要等 DOM 就绪后再替换一次
+        document.addEventListener("DOMContentLoaded", applyAttributes);
+
+        document.addEventListener("click", function (event) {
+            var button = event.target.closest ? event.target.closest("[data-lang-toggle]") : null;
+            if (!button) {
+                return;
+            }
+            event.preventDefault();
+            current = current === "en" ? "zh" : "en";
+            try {
+                window.localStorage.setItem(STORAGE_KEY, current);
+            } catch (e) {
+            }
+            apply();
+            // 通知页面上需要自行处理语言的部分(如评论区)。当前语言可从 <html> 的 data-lang 属性读取
+            document.dispatchEvent(new CustomEvent("site-lang-change", {detail: {lang: current}}));
+        });
+    })();
+</script>
+
+
+    
+    <!-- MathJax -->
+    <script type="text/x-mathjax-config">
+        MathJax.Hub.Config({
+            tex2jax: {
+            skipTags: ['script', 'noscript', 'style', 'textarea', 'pre'],
+            inlineMath: [['$','$']]
+            }
+        });
+    </script>
+    <script src="https://cdn.mathjax.org/mathjax/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML" type="text/javascript">
+    </script>
+    
+
+    
+    <!-- Mermaid -->
+    <script src="/assets/js/mermaid.min.js"></script>
+    
+</head>
+
+<body class="is-preload">
+<!-- Wrapper -->
+<div id="wrapper">
+    <!-- Header -->
+    <header id="header">
+    <h1>
+        <a href="/">Makoto's Blog</a>
+    </h1>
+    <nav class="links">
+        <ul>
+            
+            
+            <li><a href="/archive"><span class="lang-zh">全部文章</span><span class="lang-en">All Posts</span></a></li>
+            
+            
+            <li><a href="/about"><span class="lang-zh">关于</span><span class="lang-en">About</span></a></li>
+            
+            
+        </ul>
+    </nav>
+    <nav class="main">
+        <ul>
+            <!-- 个人主页选项 -->
+            <li class="profile">
+                <a class="image" href="/about">
+                    <img src="/images/avatar.jpg" width="50%"
+                         style="margin-left: 25%;margin-top: 15%;border-radius: 50%;" alt="about">
+                </a>
+            </li>
+            <!-- 搜索选项 -->
+            <li class="search">
+                <a class="fa-search" href="#search"><span class="lang-zh">搜索</span><span class="lang-en">Search</span></a>
+                <form id="search">
+                    <input type="text" name="query" id="header-search-input" onfocus="onHeaderSearchChange()"
+                           placeholder="搜索" data-i18n="placeholder" data-zh="搜索" data-en="Search"/>
+                </form>
+            </li>
+            
+            <li class="lang"><!-- 语言切换：按钮上显示的是另一种语言的名称 -->
+                <a href="#" role="button" data-lang-toggle title="Switch to English" data-i18n="title" data-zh="Switch to English" data-en="切换到中文"><span class="lang-zh">EN</span><span class="lang-en">中文</span></a>
+            </li>
+            <li class="menu"><!-- 菜单选项 -->
+                <a class="fa-bars" href="#menu"><span class="lang-zh">菜单</span><span class="lang-en">Menu</span></a>
+            </li>
+        </ul>
+    </nav>
+</header>
+    <!-- Menu -->
+    <section id="menu">
+    
+    <!-- 搜索栏 -->
+    <section>
+        <form class="search" method="get" action="#search">
+            <input type="text" name="query" id="menu-search-input" onfocus="onMenuSearchChange()"
+                   placeholder="搜索" data-i18n="placeholder" data-zh="搜索" data-en="Search"/>
+        </form>
+    </section>
+    <section id="menu-search-results-section" style="display: none;"><!-- 搜索结果 -->
+        <h3><span class="lang-zh">搜索结果</span><span class="lang-en">Search Results</span></h3>
+        <blockquote>
+            <p><span class="lang-zh">显示上限：</span><span class="lang-en">Max results: </span>10</p>
+            <p>Powered by:<a href="https://github.com/christian-fei/Simple-Jekyll-Search">Simple-Jekyll-Search</a></p>
+        </blockquote>
+        <ul id="menu-search-results-ul" class="links"></ul>
+    </section>
+    
+    
+    <!-- Links -->
+    <section>
+        <ul class="links">
+            <li><a href="/"><h3><span class="lang-zh">首页</span><span class="lang-en">Home</span></h3></a></li>
+            <li><a href="/archive"><h3><span class="lang-zh">全部文章</span><span class="lang-en">All Posts</span></h3></a></li>
+            <li><a href="/about"><h3><span class="lang-zh">关于</span><span class="lang-en">About</span></h3></a></li>
+        </ul>
+    </section>
+</section>
+    <!-- Main -->
+    <div id="main">
+        <!-- 显示筛选框 -->
+        <div style="display: block;min-height: 50px;margin-bottom: 48px;">
+    <label for="category_selector">
+        <select id="category_selector" onchange="selectChange()" onload="const category = $(this).val();"
+                style="margin-left: 10px; width: min-content; float: left;">
+            <option value="all" data-i18n="text" data-zh="全部类别" data-en="All categories">全部类别</option>
+            
+            <option value="Leetcode"> Leetcode</option>
+            
+        </select>
+    </label>
+    <label for="tag_selector">
+        <select id="tag_selector" onchange="selectChange()" onload="const tag= $(this).val();"
+                style="margin-left: 10px; width: min-content;float: left;">
+            <option value="all" data-i18n="text" data-zh="全部标签" data-en="All tags">全部标签</option>
+            
+            <option value="leetcode"> leetcode</option>
+            
+        </select>
+    </label>
+</div>
+        <!-- 搜索结果 -->
+         <article class="post" id="header-search-results-article" style="display: none;">
+    <header>
+        <div class="title">
+            <h2><span class="lang-zh">搜索结果</span><span class="lang-en">Search Results</span></h2> <!-- 标题/title -->
+            <p>
+                Powered by:
+                <a href="https://github.com/christian-fei/Simple-Jekyll-Search">Simple-Jekyll-Search</a>
+                    <br>
+                Author:
+                <a href="https://github.com/christian-fei">Christian</a>
+            </p>
+        </div>
+        <div class="meta">
+            <p class="published"><span class="lang-zh">显示上限：</span><span class="lang-en">Max results: </span>10</p>
+        </div>
+    </header>
+    <div class="content"> <!-- 内容预览 -->
+        <ul id="header-search-results-ul" class="links"></ul>
+    </div>
+</article> 
+        <!-- 显示文章列表 -->
+        <div id="article-list">
+            
+            <article class="mini-post" tag="leetcode" category="Leetcode">
+                <header>
+                    <h2><a href="/leetcode/2023/01/01/Leetcode%E5%85%A5%E9%97%A8%E5%85%A8%E9%A2%98%E5%8D%95.html">Makoto の Leetcode 入门全题单</a></h2>
+                    <time class="published" style="font-size: medium">2023-01-01 10:00</time>
+                    <a href="/about" class="author"><img src="/images/avatar.jpg" alt="avatar"/></a>
+                </header>
+            </article>
+            
+        </div>
+    </div>
+    <!-- Sidebar -->
+    <section id="sidebar">
+        <!-- Intro -->
+        <section id="intro">
+    <a href="/about"><img src="/images/logo.jpg" alt="logo"/></a>
+    <!-- 上一行修改前为 
+    <a href="/about" class="logo"><img src="/images/logo.jpg" alt="logo"/></a> 
+        实在是几乎不懂css，先这么用着吧    -->
+    <header>
+        <h2>Makoto</h2>
+        <p><span class="lang-zh">Makoto 的博客。记录一些知识，也可能写点别的。</span><span class="lang-en">Notes on things I'm trying to learn, and maybe a few other things.</span></p>
+    </header>
+</section>
+        <!-- Mini Posts -->
+        <section>
+            <div class="mini-posts">
+                
+                
+                
+            </div>
+        </section>
+        <!-- Tags/Categories List -->
+        <section>
+    <h3><span class="lang-zh">统计信息</span><span class="lang-en">Statistics</span></h3>
+    <ul class="posts">
+        <li>
+            <article>
+                <header>
+                    <h3><i class="fa fa-tags"><span class="lang-zh">最近的标签</span><span class="lang-en">Recent Tags</span></i></h3>
+                    
+                    <a href="/archive?tag=leetcode">leetcode</a>
+                     
+                </header>
+            </article>
+        </li>
+    </ul>
+    <ul class="posts">
+        <li>
+            <article>
+                <header>
+                    <h3><i class="fa fa-bars"><span class="lang-zh">最近的类别</span><span class="lang-en">Recent Categories</span></i></h3>
+                    
+                    <a href="/archive?category=Leetcode">Leetcode</a>
+                     
+                </header>
+            </article>
+        </li>
+    </ul>
+    <ul class="posts">
+        <li>
+            <article>
+                <header>
+                    <h3><i class="fa fa-tags"><span class="lang-zh">最多的标签</span><span class="lang-en">Most Tags</span></i></h3>
+                    
+                    <a href="/archive?tag=leetcode">leetcode</a>
+                     
+                </header>
+            </article>
+        </li>
+    </ul>
+    <ul class="posts">
+        <li>
+            <article>
+                <header>
+                    <h3><i class="fa fa-tags"><span class="lang-zh">最多的类别</span><span class="lang-en">Most Categories</span></i></h3>
+                    
+                    <a href="/archive?category=Leetcode">Leetcode</a>
+                     
+                </header>
+            </article>
+        </li>
+    </ul>
+</section> <section class="blurb">
+    <h2><span class="lang-zh">关于</span><span class="lang-en">About</span></h2>
+    <p><span class="lang-zh">一个到处流浪的人，喜欢的鸡尾酒是Gin Fizz.</span><span class="lang-en">A wandering human. Favourite cocktail: Gin Fizz.</span></p>
+    <ul class="actions">
+        <li>
+            <a href="/about" class="button"><span class="lang-zh">更多</span><span class="lang-en">More</span></a>
+        </li>
+    </ul>
+</section> <section id="footer">
+    <ul class="icons">
+        
+        <li>
+            <a href="https://github.com/mkt1733" class="icon brands fa-github">
+                <span class="label">Gtihub</span>
+            </a>
+        </li>
+        
+        
+        
+        
+        
+        
+        
+        
+        <li>
+            <a title="单击可发送邮件，某些浏览器右键可复制E-Mail地址" data-i18n="title" data-zh="单击可发送邮件，某些浏览器右键可复制E-Mail地址" data-en="Click to send an e-mail. In some browsers, right-click to copy the address." href="mailto:yucheng.zhang009@gmail.com"  class="icon solid fa-envelope">
+                <span class="label">E-Mail</span>
+            </a>
+        </li>
+        
+    </ul>
+    <p class="copyright">&copy; Untitled.
+        Design: <a href="https://html5up.net">HTML5 UP</a>.
+        Images: <a href="https://unsplash.com">Unsplash</a>.
+        This template is modified by: <a href="https://github.com/Steven-Zhl">Steven-Zhl</a>. With much thanks.
+    </p>
+</section>
+    </section>
+</div>
+
+<!-- Scripts -->
+<script src="/assets/js/jquery.min.js"></script>
+<script src="/assets/js/browser.min.js"></script>
+<script src="/assets/js/breakpoints.min.js"></script>
+<script src="/assets/js/util.js"></script>
+<script src="/assets/js/main.js"></script>
+<script>
+    function selectChange() {
+        const categoryElem = document.getElementById("category_selector");
+        category = categoryElem.options[categoryElem.selectedIndex].value;
+        const tagElem = document.getElementById("tag_selector");
+        tag = tagElem.options[tagElem.selectedIndex].value;
+        const articleList = document.getElementById("article-list");
+        for (let i = 0; i < articleList.children.length; i++) {
+            const article = articleList.children[i];
+            if (category === "all") {
+                if (tag === "all") {
+                    article.style.display = "block";
+                } else {
+                    if (article.getAttribute("tag").indexOf(tag) !== -1) {
+                        article.style.display = "block";
+                    } else {
+                        article.style.display = "none";
+                    }
+                }
+            } else {
+                if (tag === "all") {
+                    if (article.getAttribute("category").indexOf(category) !== -1) {
+                        article.style.display = "block";
+                    } else {
+                        article.style.display = "none";
+                    }
+                } else {
+                    if (article.getAttribute("category").indexOf(category) !== -1 &&
+                        article.getAttribute("tag").indexOf(tag) !== -1) {
+                        article.style.display = "block";
+                    } else {
+                        article.style.display = "none";
+                    }
+                }
+            }
+        }
+    }
+</script>
+<script>
+    const url = window.location.href;
+    if (url.includes("?")) {
+        const keyword = url.split("?")[1].split("=")[0];
+        const value = url.split("?")[1].split("=")[1];
+        if (keyword === "category") {
+            const categoryElem = document.getElementById("category_selector");
+            categoryElem.value = decodeURI(value);
+            selectChange();
+        } else if (keyword === "tag") {
+            const tagElem = document.getElementById("tag_selector");
+            tagElem.value = decodeURI(value);
+            selectChange();
+        }
+    }
+
+</script>
+ <script src="/assets/js/simple-jekyll-search.min.js"></script>
+
+<script>
+    function onHeaderSearchChange() {
+        var searchInput = document.getElementById('header-search-input');
+        var resultsUl = document.getElementById('header-search-results-ul');
+        var resultsArticle = document.getElementById('header-search-results-article');
+        var sjs = SimpleJekyllSearch({
+            searchInput: searchInput,
+            resultsContainer: resultsUl,
+            json: '/search.json',
+            searchResultTemplate: '<li><a href="{url}" title="{title}">[<time datetime="{date}">{date}</time>] - {title}</a></li>', // 文章列表模板
+            noResultsText: "<li><span class=\"lang-zh\">没有搜索到文章</span><span class=\"lang-en\">No posts found</span></li>", // 无搜索数据提示语
+            limit: '10', // 返回最大文章数
+            fuzzy: false // 是否模糊匹配
+        });
+        sjs.search(searchInput.value);
+        resultsArticle.style.display = 'block';
+    }
+
+    function onMenuSearchChange() {
+        var searchInput = document.getElementById('menu-search-input');
+        var resultsUl = document.getElementById('menu-search-results-ul');
+        var resultsSection = document.getElementById('menu-search-results-section');
+        var sjs = SimpleJekyllSearch({
+            searchInput: searchInput,
+            resultsContainer: resultsUl,
+            json: '/search.json',
+            searchResultTemplate: '<li><a href="{url}" title="{title}">[<time datetime="{date}">{date}</time>] - {title}</a></li>', // 文章列表模板
+            noResultsText: "<li><span class=\"lang-zh\">没有搜索到文章</span><span class=\"lang-en\">No posts found</span></li>", // 无搜索数据提示语
+            limit: '10', // 返回最大文章数
+            fuzzy: false // 是否模糊匹配
+        });
+        sjs.search(searchInput.value);
+        resultsSection.style.display = 'block';
+    }
+</script>
+</body>
+</html>
